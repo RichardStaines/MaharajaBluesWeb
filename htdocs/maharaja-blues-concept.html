@@ -162,7 +162,7 @@
         </div>
       </div>
       <div class="gallery" aria-label="Maharaja Blues photo slideshow">
-        <img id="band-photo" src="images/band.jpg" alt="Maharaja Blues performing live, with Miku on bass">
+        <img id="band-photo" src="images/band.jpg" alt="Maharaja Blues performing live">
         <div class="gallery-caption"><span id="photo-caption">Maharaja Blues, live</span><div class="gallery-controls"><button type="button" id="previous-photo" aria-label="Previous photo">←</button><button type="button" id="next-photo" aria-label="Next photo">→</button></div></div>
       </div>
     </section>
@@ -230,13 +230,23 @@
   </main>
   <footer><span>© Maharaja Blues</span><span>Wales · India · Mississippi</span></footer>
   <script>
-    // Replace or add filenames here when the images folder has more distinct photos.
-    const photos = [
-      { src: "images/band.jpg", caption: "Maharaja Blues, live" },
-      { src: "images/backstage.jpg", caption: "Backstage" },
-      { src: "images/live.jpg", caption: "Live on stage" },
-      { src: "images/on-the-road.jpg", caption: "On the road" }
+    // Add image filenames from the images folder to this list.
+    const imageFiles = [
+      "band1.jpg",
+      "band2.jpg",
+      "band3.jpg",
+      "band4.jpg",
+      "band5.jpg",
+      "band6.jpg",
+      "band7.jpg",
+      "band8.jpg",
+      "band9.jpg",
+      "band10.jpg"
     ];
+    const photos = imageFiles.map(file => ({
+      src: "images/" + encodeURIComponent(file),
+      caption: file.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ")
+    }));
     let photoIndex = 0;
     const photo = document.getElementById("band-photo");
     const caption = document.getElementById("photo-caption");
@@ -248,6 +258,7 @@
     document.getElementById("previous-photo").addEventListener("click", () => showPhoto(-1));
     document.getElementById("next-photo").addEventListener("click", () => showPhoto(1));
     window.setInterval(() => showPhoto(1), 5000);
+    if (photos.length) showPhoto(0);
     const playlistFrame = document.getElementById("youtube-playlist");
     if (location.protocol === "http:" || location.protocol === "https:") {
       playlistFrame.src = playlistFrame.dataset.src;

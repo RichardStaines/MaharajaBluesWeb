@@ -130,6 +130,17 @@
       <a href="https://maharajablues.blogspot.com/p/gigs.html">Shows</a>
       <a href="https://maharajablues.teemill.com/">Merch</a>
       <a href="mailto:maharajablues@gmail.com">Contact</a>
+	  <a href="#" id="shareBtn" aria-label="Share this page" title="Share">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round"
+           stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3"></circle>
+        <circle cx="6" cy="12" r="3"></circle>
+        <circle cx="18" cy="19" r="3"></circle>
+        <line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line>
+        <line x1="15.4" y1="6.5" x2="8.6" y2="10.5"></line>
+      </svg>
+    </a>	  
     </nav>
   </header>
 
@@ -268,6 +279,27 @@
       playlistFrame.hidden = false;
       document.getElementById("video-placeholder").hidden = true;
     }
-  </script>
+	
+
+// share button code
+const shareBtn = document.getElementById('shareBtn');
+
+if (shareBtn) {
+  shareBtn.addEventListener('click', async function(e) {
+    e.preventDefault();
+
+    if (navigator.share) {
+      await navigator.share({
+        title: document.title,
+        text: 'Check out Maharaja Blues',
+        url: window.location.href
+      });
+    } else {
+      navigator.clipboard.writeText(window.location.href);
+      alert('Link copied to clipboard');
+    }
+  });
+}
+</script>
 </body>
 </html>
